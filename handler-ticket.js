@@ -465,6 +465,12 @@ async function openTicket(client, interaction, type) {
     console.warn('[ticket] Gagal menyiapkan kategori ticket:', err.message);
     return null;
   });
+  if (!category) {
+    console.warn(
+      '[ticket] Kategori ticket tidak tersedia. Cek config.ticket.categoryId, ' +
+        'permission bot (View/Manage Channels), dan nama kategori.'
+    );
+  }
 
   const channelOptions = {
     name: channelName,
@@ -478,15 +484,42 @@ async function openTicket(client, interaction, type) {
   try {
     channel = await guild.channels.create(channelOptions);
   } catch (err) {
-    console.error('[ticket] Gagal membuat channel:', err);
-    await interaction.editReply({
-      content:
-        '❌ Gagal membuat channel ticket: `' + (err.message || err) + '`\n' +
-        'Cek permission role bot (Server Settings → Roles → role bot): ' +
-        '**Manage Channels**, **Manage Roles**, **Add Reactions**.\n' +
-        'Jalankan `node test-channels.js` untuk diagnostik lengkap.',
+    // Fallback: kalau gagal karena parent/kategori, coba buat tanpa parent.
+    if (channelOptions.parent) {
+      console.warn('[ticket] Gagal buat channel dengan kategori, coba tanpa kategori:', err.message);
+      try {
+        const fallbackOptions = { ...channelOptions };
+        delete fallbackOptions.parent;
+        channel = await guild.channels.create(fallbackOptions);
+      } catch (err2) {
+        console.error('[ticket] Gagal membuat channel:', err2);
+        await interaction.editReply({
+          content:
+            '❌ Gagal membuat channel ticket: `' + (err2.message || err2) + '`\n' +
+            'Cek permission role bot (Server Settings → Roles → role bot): ' +
+            '**Manage Channels**, **Manage Roles**, **Add Reactions**.\n' +
+            'Jalankan `node test-channels.js` untuk diagnostik lengkap.',
+        });
+        return;
+      }
+    } else {
+      console.error('[ticket] Gagal membuat channel:', err);
+      await interaction.editReply({
+        content:
+          '❌ Gagal membuat channel ticket: `' + (err.message || err) + '`\n' +
+          'Cek permission role bot (Server Settings → Roles → role bot): ' +
+          '**Manage Channels**, **Manage Roles**, **Add Reactions**.\n' +
+          'Jalankan `node test-channels.js` untuk diagnostik lengkap.',
+      });
+      return;
+    }
+  }
+
+  // Jika channel sempat dibuat tanpa parent, coba pindahkan ke kategori setelahnya.
+  if (!channel.parentId && category?.id) {
+    await channel.setParent(category.id, { lockPermissions: false }).catch((e) => {
+      console.warn('[ticket] Gagal memindahkan channel ke kategori:', e.message);
     });
-    return;
   }
 
   db.createTicket({
