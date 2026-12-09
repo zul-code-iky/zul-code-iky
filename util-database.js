@@ -39,6 +39,7 @@ function openDatabase(file) {
       const { DatabaseSync } = require('node:sqlite');
       raw = new DatabaseSync(file);
     } catch (e) {
+      console.error('   - Error asli:', e.message);
       console.error('❌ Tidak ada driver SQLite yang tersedia.');
       console.error('   - better-sqlite3 tidak terinstall (dilewati npm saat "npm install").');
       console.error('   - Fallback node:sqlite hanya ada di Node.js 22+, Node Anda:',
