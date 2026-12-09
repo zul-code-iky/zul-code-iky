@@ -61,7 +61,7 @@ File `railway.json` sudah disiapkan berisi:
 Di dashboard, pastikan juga:
 
 - **Replicas = 1** (SQLite hanya satu writer; jangan scale up)
-- Source: GitHub repo `zul-code-iky/iky-bot-store`, branch `main`
+- Source: GitHub repo `zul-code-iky/zul-code-iky`, branch `main`
 - Jika healthcheck tidak terisi otomatis, isi manual: path `/health`, timeout `300`
 
 Endpoint yang tersedia:
