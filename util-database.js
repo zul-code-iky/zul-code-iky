@@ -39,15 +39,14 @@ function openDatabase(file) {
       const { DatabaseSync } = require('node:sqlite');
       raw = new DatabaseSync(file);
     } catch (e) {
-      console.error('   - Error asli:', e.message);
-      console.error('❌ Tidak ada driver SQLite yang tersedia.');
-      console.error('   - better-sqlite3 tidak terinstall (dilewati npm saat "npm install").');
-      console.error('   - Fallback node:sqlite hanya ada di Node.js 22+, Node Anda:',
-        process.version);
+      console.error('❌ Gagal membuka database SQLite.');
+      console.error('   - DB file       :', file);
+      console.error('   - better-sqlite3:', err && (err.code || err.message) ? `${err.code || ''} ${err.message}`.trim() : err);
+      console.error('   - node:sqlite   :', e && (e.code || e.message) ? `${e.code || ''} ${e.message}`.trim() : e);
+      console.error('   - Node.js       :', process.version);
       console.error('');
-      console.error('➡ Solusi (pilih salah satu):');
-      console.error('   1. Jalankan: npm install better-sqlite3   (Windows + Node 20 ada binary jadi, tanpa compiler)');
-      console.error('   2. Atau upgrade Node.js ke versi 22+ / 24 LTS dari https://nodejs.org lalu jalankan ulang.');
+      console.error('➡ Periksa: folder DB ada & writable (mis. mount Volume Railway ke /data),');
+      console.error('   atau install better-sqlite3 / gunakan Node 22+ bila fallback node:sqlite dibutuhkan.');
       process.exit(1);
     }
     console.warn(
