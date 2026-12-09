@@ -401,3 +401,5 @@ lihat **[PRODUCTION.md](PRODUCTION.md)**.
 | Gamepass | `gamepass`, `pass` |
 
 > Catatan: karena `gp` dipakai untuk Group Payout, Gamepass menggunakan `pass`/`gamepass`.
+#   I k y - s t o r e - b o t  
+ 
