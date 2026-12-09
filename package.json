@@ -1,0 +1,32 @@
+{
+  "name": "iky-store",
+  "version": "1.0.0",
+  "description": "Bot Discord private Iky Store - jual beli produk Roblox (Robux via Username, Item Gift, Gamepass, Group Payout)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "prod": "node index.js",
+    "deploy": "node deploy-commands.js",
+    "test": "node tests/run-all.js",
+    "check": "node scripts/check.js",
+    "backup:db": "node -e \"const b=require('./util-db-backup');const r=b.backupDatabase({label:'manual'});console.log('Backup database:',r.relative,'('+b.formatBytes(r.size)+')');\"",
+    "db:export": "node scripts/export-db.js",
+    "db:import": "node scripts/import-db.js",
+    "pm2:start": "pm2 start ecosystem.config.js --env production",
+    "pm2:restart": "pm2 restart iky-bot --update-env",
+    "pm2:stop": "pm2 stop iky-bot",
+    "pm2:logs": "pm2 logs iky-bot",
+    "pm2:save": "pm2 save",
+    "pm2:status": "pm2 status"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.10.0"
+  }
+}

@@ -1,0 +1,24 @@
+node_modules/
+
+# Rahasia & environment
+.env
+.env.*
+!.env.example
+
+# Database & snapshot
+db.sqlite
+db.sqlite-*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Log & backup
+*.log
+logs/
+backups/
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

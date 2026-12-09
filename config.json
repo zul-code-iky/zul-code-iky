@@ -1,0 +1,57 @@
+{
+  "token": "",
+  "clientId": "1580195677906931744",
+  "guildId": "1527713232158982235",
+  "prefix": ".",
+  "channels": {
+    "stock": "1580220632736473240",
+    "belanja": "1580221617596792832",
+    "rating": "1527720931852685535",
+    "calculate": "1580222922427990086",
+    "riwayat": "1527720902694010970",
+    "pengumuman": "1580223588902895696",
+    "leaderboard": "1580223835087577218",
+    "guardian": "1580141419920887848",
+    "guardianLog": ""
+  },
+  "roles": {
+    "owner": "1527713232171696159",
+    "admin": "1527713232158982242",
+    "member": "1527713232158982240",
+    "stockNotif": "1527713232158982240",
+    "purchaseTiers": [
+      { "minAmount": 100000, "label": "100K", "roleId": "1580228264616657036", "roleName": "100K" },
+      { "minAmount": 500000, "label": "500K", "roleId": "1580228422620155944", "roleName": "500K" },
+      { "minAmount": 1000000, "label": "1JT", "roleId": "1580228623544221777", "roleName": "1JT" },
+      { "minAmount": 5000000, "label": "5JT", "roleId": "1580229070472617985", "roleName": "5JT" },
+      { "minAmount": 10000000, "label": "10JT", "roleId": "1580229362899353660", "roleName": "10JT" },
+      { "minAmount": 30000000, "label": "30JT", "roleId": "1580230019358269470", "roleName": "30JT" },
+      { "minAmount": 50000000, "label": "50JT", "roleId": "1580230227630497915", "roleName": "50JT" },
+      { "minAmount": 75000000, "label": "75JT", "roleId": "1580230405313794229", "roleName": "75JT" },
+      { "minAmount": 100000000, "label": "100JT", "roleId": "1580230713435754607", "roleName": "100JT" },
+      { "minAmount": 200000000, "label": "200JT", "roleId": "", "roleName": "200JT" },
+      { "minAmount": 500000000, "label": "500JT", "roleId": "", "roleName": "500JT" }
+    ]
+  },
+  "brand": {
+    "image": "",
+    "thumbnail": "",
+    "groupLink": ""
+  },
+  "ticket": {
+    "categoryId": "1527713236080656394",
+    "categoryName": "OPEN TICKET ORDER",
+    "closeDelayMs": 8000,
+    "maxOpenPerUser": 1
+  },
+  "announce": {
+    "tagOnUsernameRestock": true
+  },
+  "guardian": {
+    "enabled": true,
+    "exemptAdmins": true,
+    "purgeLimit": 50,
+    "cooldownMs": 10000,
+    "dmWarning": true
+  }
+}
