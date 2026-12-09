@@ -43,6 +43,7 @@ IKY_DB_BACKUP_INTERVAL_HOURS=24
 TZ=Asia/Jakarta
 NODE_ENV=production
 NIXPACKS_NODE_VERSION=22
+RAILPACK_NODE_VERSION=22
 ```
 
 `TOKEN` **jangan** pernah ditaruh di `config.json`.
